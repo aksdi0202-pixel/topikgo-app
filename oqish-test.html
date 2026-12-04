@@ -2,170 +2,224 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>O'qish testi · TopikGo</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-  :root { --ink:#3B2A1D; --muted:#6B5E52; --p1:#7A4B2A; --p2:#CBA986; --pale:#F5EAE1; }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg:#FAF6F2; --card:#F5EAE1; --brown:#7A4B2A; --brown-d:#5A3418;
+    --accent:#6E4224; --ink:#2C2C2C; --muted:#5E5A57; --line:#EBD9C9; --white:#FFFFFF;
+    --ok:#2E7D5B; --ok-bg:#E3F3EB; --ok-line:#9FD9BE;
+    --no:#B23838; --no-bg:#FBE7E7; --no-line:#E6AEAE;
+  }
   body {
-    margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    color: var(--ink); background-color: #FAF6F2;
-    background-image: radial-gradient(#EADFD3 1.6px, transparent 1.8px); background-size: 26px 26px;
-    padding: 16px 16px 40px;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh; padding: 14px 14px calc(96px + env(safe-area-inset-bottom));
   }
-  .wrap { max-width: 460px; margin: 0 auto; }
-  .top { display:flex; align-items:center; gap:12px; }
-  .back {
-    text-decoration: none; color: var(--p1); font-size: 26px; font-weight: 800; line-height: 1;
-    width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
-    background: #fff; border: 2px solid var(--p2); box-shadow: 0 4px 0 #E4D3C2; cursor:pointer;
-  }
-  .kicker { color: var(--p1); font-size: 15px; margin: 14px 0 0; font-weight:700; }
-  h1 { font-size: 26px; margin: 2px 0 10px; font-weight: 800; }
-  .bar { display:flex; align-items:center; justify-content:space-between; font-size:14px; font-weight:800; color:var(--p1); margin-top:6px; }
-  .prog { height:10px; background:#fff; border:2px solid var(--p2); border-radius:10px; overflow:hidden; margin-top:8px; }
-  .prog > i { display:block; height:100%; background:var(--p1); width:0; transition:width .25s ease; }
+  .wrap { max-width: 440px; margin: 0 auto; }
 
-  .card { background:#fff; border:2px solid var(--p2); border-radius:24px; padding:18px; margin-top:16px; box-shadow:0 6px 0 #E4D3C2; }
-  .qno { display:inline-block; width:40px; height:40px; border-radius:50%; background:var(--pale); color:var(--ink);
-    font-weight:800; display:grid; place-items:center; }
-  .qpts { float:right; color:var(--muted); font-weight:700; font-size:14px; margin-top:10px; }
-  .qmatn { color:var(--muted); font-size:15px; line-height:1.5; margin:12px 0 0; white-space:pre-wrap; }
-  .qtext { font-size:19px; line-height:1.5; margin:12px 0 2px; font-weight:700; white-space:pre-wrap; }
-  .qimg { width:100%; border-radius:14px; margin:12px 0; border:2px solid var(--p2); }
-  .opts { display:flex; flex-direction:column; gap:12px; margin-top:16px; }
+  .top { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .back { width:38px; height:38px; border-radius:50%; border:none; background:var(--card);
+    color:var(--brown); font-size:20px; cursor:pointer; display:grid; place-items:center; flex-shrink:0; }
+  .kicker { color:var(--accent); font-size:13px; font-weight:600; }
+  h1 { font-size:20px; font-weight:700; margin-top:1px; }
+
+  .bar { display:flex; justify-content:space-between; font-size:13px; font-weight:700; color:var(--accent); }
+  .prog { height:8px; background:var(--white); border:1px solid var(--line); border-radius:8px; overflow:hidden; margin:7px 0 14px; }
+  .prog > i { display:block; height:100%; background:var(--brown); width:0; transition:width .25s; }
+
+  .qwrap { background:var(--card); border-radius:18px; padding:16px; }
+  .qtop { display:flex; align-items:center; justify-content:space-between; }
+  .qno { display:inline-grid; place-items:center; min-width:38px; height:38px; padding:0 10px; border-radius:999px;
+    background:var(--brown); color:#fff; font-weight:700; font-size:14px; }
+  .qpts { color:var(--muted); font-weight:700; font-size:13px; }
+  .qmatn { background:var(--white); border:1px solid var(--line); border-radius:12px; padding:13px;
+    color:var(--ink); font-size:15px; line-height:1.7; margin-top:12px; white-space:pre-wrap; }
+  .qtext { font-size:17px; line-height:1.55; margin-top:12px; font-weight:600; white-space:pre-wrap; }
+  .qimg { width:100%; border-radius:12px; margin-top:12px; border:1px solid var(--line); background:#fff; }
+
+  .opts { display:flex; flex-direction:column; gap:10px; margin-top:16px; }
   .opt { display:flex; align-items:center; gap:12px; text-align:left; width:100%; cursor:pointer; font-family:inherit;
-    background:var(--pale); color:var(--ink); border:2px solid var(--p2); border-radius:18px; padding:14px;
-    font-size:17px; font-weight:700; box-shadow:0 4px 0 #E4D3C2; transition:transform .1s, box-shadow .1s; }
-  .opt:active { transform:translateY(3px); box-shadow:0 0 0 #E4D3C2; }
-  .opt .n { width:30px; height:30px; flex:0 0 30px; border-radius:50%; background:#fff; border:2px solid var(--p1);
-    color:var(--p1); font-weight:800; display:grid; place-items:center; font-size:15px; }
-  .opt img { max-width:100%; border-radius:10px; }
-  .opt.correct { background:#E1F5EE; border-color:#4FBF95; box-shadow:0 4px 0 #9FE1CB; }
-  .opt.correct .n { background:#0F6E56; border-color:#0F6E56; color:#fff; }
-  .opt.wrong { background:#FBE7E7; border-color:#E59B9B; box-shadow:0 4px 0 #F0C4C4; }
-  .opt.wrong .n { background:#B23838; border-color:#B23838; color:#fff; }
+    background:var(--white); color:var(--ink); border:1.5px solid var(--line); border-radius:14px; padding:13px;
+    font-size:16px; font-weight:600; transition:transform .1s, border-color .15s, background .15s; }
+  .opt:active { transform:scale(.99); }
+  .opt .n { width:28px; height:28px; flex:0 0 28px; border-radius:50%; background:var(--card); border:1.5px solid var(--brown);
+    color:var(--brown); font-weight:700; display:grid; place-items:center; font-size:14px; }
+  .opt .otext { flex:1; }
+  .opt .oimg { flex:1; }
+  .opt .oimg img { max-width:100%; border-radius:9px; display:block; }
+  .opt.correct { background:var(--ok-bg); border-color:var(--ok-line); }
+  .opt.correct .n { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .opt.wrong { background:var(--no-bg); border-color:var(--no-line); }
+  .opt.wrong .n { background:var(--no); border-color:var(--no); color:#fff; }
+  .opt.hinted { border-color:var(--ok); box-shadow:0 0 0 2px var(--ok-line); }
   .opt.lock { pointer-events:none; }
 
-  .nav { display:flex; gap:12px; margin-top:16px; }
-  .btn { flex:1; padding:14px 0; border-radius:18px; border:2px solid var(--p1); background:var(--p1); color:#fff;
-    font-size:17px; font-weight:800; cursor:pointer; font-family:inherit; box-shadow:0 5px 0 #5A3D28; }
-  .btn.ghost { background:#fff; color:var(--p1); box-shadow:0 5px 0 #E4D3C2; }
-  .btn:active { transform:translateY(3px); box-shadow:none; }
+  .src { margin-top:16px; font-size:11px; color:var(--muted); text-align:center; line-height:1.5; }
 
-  .done { background:#fff; border:2px solid var(--p2); border-radius:24px; padding:28px 18px; margin-top:16px; text-align:center; box-shadow:0 6px 0 #E4D3C2; }
-  .done .big { font-size:42px; font-weight:800; color:var(--p1); }
-  .src { margin-top:22px; font-size:12px; color:var(--muted); text-align:center; line-height:1.5; }
+  .bottom { position:fixed; left:0; right:0; bottom:0; padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:var(--bg); border-top:1px solid var(--line); display:flex; align-items:center; gap:10px; z-index:10; }
+  .bottom .inner { max-width:440px; margin:0 auto; width:100%; display:flex; align-items:center; gap:10px; }
+  .iconbtn { width:46px; height:46px; flex:0 0 46px; border-radius:14px; border:none; background:var(--brown);
+    cursor:pointer; display:grid; place-items:center; }
+  .iconbtn:active { transform:scale(.95); }
+  .navbtn { flex:1; height:46px; border-radius:14px; border:none; font-family:inherit; font-size:15px; font-weight:700; cursor:pointer; }
+  .navbtn.ghost { background:var(--card); color:var(--accent); }
+  .navbtn.primary { background:var(--brown); color:#fff; }
+  .navbtn:disabled { opacity:.4; pointer-events:none; }
+
+  .done { background:var(--card); border-radius:18px; padding:28px 18px; margin-top:12px; text-align:center; }
+  .done .big { font-size:40px; font-weight:800; color:var(--brown); }
+  .done .sub { color:var(--muted); font-weight:600; margin-top:4px; }
+  .done .row { display:flex; gap:10px; margin-top:20px; }
+
+  .toast { position:fixed; left:50%; bottom:92px; transform:translateX(-50%); background:#2C2C2C; color:#FAF6F2;
+    font-size:13px; padding:10px 16px; border-radius:10px; opacity:0; transition:opacity .2s; pointer-events:none; z-index:20; }
+  .toast.show { opacity:1; }
   .hidden { display:none !important; }
 </style>
 </head>
 <body>
   <div class="wrap">
     <div class="top">
-      <a class="back" id="back" aria-label="Orqaga">‹</a>
+      <button class="back" id="back" aria-label="Orqaga">&#8592;</button>
+      <div>
+        <div class="kicker" id="kicker">한국어능력시험 · 읽기</div>
+        <h1 id="h1">O'qish testi</h1>
+      </div>
     </div>
-    <p class="kicker" id="kicker">한국어능력시험 · 읽기</p>
-    <h1 id="h1">O'qish testi</h1>
 
     <div id="quiz">
       <div class="bar"><span id="pos"></span><span id="score"></span></div>
       <div class="prog"><i id="progbar"></i></div>
-      <div class="card" id="qcard"></div>
-      <div class="nav"><button class="btn" id="next">Keyingi ›</button></div>
+      <div class="qwrap" id="qcard"></div>
       <p class="src">Manba: TOPIK 기출문제 · NIIED (topik.go.kr) · ta'limiy foydalanish</p>
     </div>
 
     <div id="result" class="hidden">
       <div class="done">
         <div class="big" id="finalScore"></div>
-        <p id="finalText" style="color:var(--muted);font-weight:700;"></p>
-        <div class="nav">
-          <button class="btn ghost" id="again">Qaytadan</button>
-          <button class="btn" id="home">Testlar</button>
+        <div class="sub" id="finalText"></div>
+        <div class="row">
+          <button class="navbtn ghost" id="again">Qaytadan</button>
+          <button class="navbtn primary" id="home">Testlar</button>
         </div>
       </div>
     </div>
 
     <div id="err" class="hidden">
-      <div class="card"><div class="qtext">Test topilmadi.</div>
-      <p class="qmatn">Bu test uchun O'qish savollari hali qo'shilmagan.</p></div>
-      <div class="nav"><button class="btn" id="home2">‹ Testlar</button></div>
+      <div class="qwrap"><div class="qtext">Test topilmadi.</div><p class="qmatn">Bu test uchun O'qish savollari hali qo'shilmagan.</p></div>
+      <div style="margin-top:14px;"><button class="navbtn primary" id="home2" style="width:100%;">‹ Testlar</button></div>
     </div>
   </div>
 
-<script src="topik-reading.js?v=2"></script>
+  <div class="bottom" id="bottomBar">
+    <div class="inner">
+      <button class="iconbtn" id="hintBtn" aria-label="Maslahat">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1.55.65 2.8 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
+      </button>
+      <button class="navbtn ghost" id="prevBtn">Oldingi</button>
+      <button class="navbtn primary" id="nextBtn">Keyingi</button>
+      <button class="iconbtn" id="menuBtn" aria-label="Menyu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="15" y2="12"></line><line x1="3" y1="6" x2="18" y2="6"></line><line x1="3" y1="18" x2="18" y2="18"></line><path d="M18 10l3 2-3 2"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script src="topik-reading.js?v=3"></script>
 <script>
   const $ = id => document.getElementById(id);
   const DATA = window.TOPIK_READING || [];
   const params = new URLSearchParams(location.search);
-  const no = params.get('no');          // test raqami, masalan 102
-  const grade = params.get('grade') || '2'; // 1=TOPIK I, 2=TOPIK II
+  const no = params.get('no');
+  const grade = params.get('grade') || '2';
   const darajaStr = grade === '1' ? 'TOPIK I' : 'TOPIK II';
   const HOME = (grade === '1' ? 'topik1.html' : 'topik2-menu.html') + '?v=1';
-
   let test = DATA.find(t => String(t.test) === String(no) && t.daraja === darajaStr);
-  let i=0, correct=0, answered=false;
+  let i = 0, correct = 0;
+  const answers = {};
 
-  function playPop(){ try{ const c=new (window.AudioContext||window.webkitAudioContext)(); const o=c.createOscillator(),g=c.createGain(),t=c.currentTime;
-    o.type='sine'; o.frequency.setValueAtTime(700,t); o.frequency.exponentialRampToValueAtTime(120,t+0.08);
-    g.gain.setValueAtTime(0.5,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.08); o.connect(g).connect(c.destination); o.start(t); o.stop(t+0.09);}catch(e){} }
+  function go(u){ location.href = u; }
+  function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1600); }
 
-  function go(url){ location.href = url; }
-
-  if (!test) {
-    $('quiz').classList.add('hidden');
-    $('err').classList.remove('hidden');
-  } else {
+  if (!test) { $('quiz').classList.add('hidden'); $('bottomBar').classList.add('hidden'); $('err').classList.remove('hidden'); }
+  else {
     $('kicker').textContent = darajaStr + ' · 읽기';
     $('h1').textContent = test.test + '-test · O’qish';
     render();
   }
 
   function render() {
-    answered=false;
     const q = test.savollar[i];
     $('pos').textContent = (i+1) + ' / ' + test.savollar.length;
     $('score').textContent = '✓ ' + correct;
     $('progbar').style.width = (i/test.savollar.length*100) + '%';
-    $('next').textContent = (i === test.savollar.length-1) ? 'Yakunlash' : 'Keyingi ›';
 
-    let h = '<span class="qno">' + q.no + '</span><span class="qpts">' + (q.ball||'') + ' ball</span>';
+    let h = '<div class="qtop"><span class="qno">' + q.no + '</span><span class="qpts">' + (q.ball||'') + ' ball</span></div>';
     if (q.matn) h += '<div class="qmatn">' + q.matn + '</div>';
     if (q.savol) h += '<div class="qtext">' + q.savol + '</div>';
     if (q.savol_rasm) h += '<img class="qimg" src="' + q.savol_rasm + '" alt="savol" loading="lazy">';
     h += '<div class="opts">';
     q.variantlar.forEach((opt,k) => {
-      const inner = q.variant_turi==='image' ? '<img src="'+opt+'" alt="">' : opt;
-      h += '<button class="opt" data-k="'+(k+1)+'"><span class="n">'+(k+1)+'</span><span>'+inner+'</span></button>';
+      const inner = q.variant_turi === 'image'
+        ? '<span class="oimg"><img src="'+opt+'" alt="" loading="lazy"></span>'
+        : '<span class="otext">'+opt+'</span>';
+      h += '<button class="opt" data-k="'+(k+1)+'"><span class="n">'+(k+1)+'</span>'+inner+'</button>';
     });
     h += '</div>';
     $('qcard').innerHTML = h;
-    $('qcard').querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => pick(+b.dataset.k)));
+
+    const chosen = answers[i];
+    const btns = $('qcard').querySelectorAll('.opt');
+    if (chosen) {
+      btns.forEach(o => { o.classList.add('lock'); const kk=+o.dataset.k;
+        if (kk===q.javob) o.classList.add('correct'); else if (kk===chosen) o.classList.add('wrong'); });
+    } else {
+      btns.forEach(b => b.addEventListener('click', () => pick(+b.dataset.k)));
+    }
+    $('prevBtn').disabled = (i === 0);
+    $('nextBtn').textContent = (i === test.savollar.length-1) ? 'Yakunlash' : 'Keyingi';
   }
 
-  function pick(k) {
-    if (answered) return; answered=true; playPop();
+  function pick(k){
+    if (answers[i]) return;
+    answers[i] = k;
     const q = test.savollar[i];
-    $('qcard').querySelectorAll('.opt').forEach(o => {
-      o.classList.add('lock'); const kk=+o.dataset.k;
-      if (kk===q.javob) o.classList.add('correct');
-      else if (kk===k) o.classList.add('wrong');
-    });
-    if (k===q.javob){ correct++; $('score').textContent='✓ '+correct; }
+    $('qcard').querySelectorAll('.opt').forEach(o => { o.classList.add('lock'); const kk=+o.dataset.k;
+      if (kk===q.javob) o.classList.add('correct'); else if (kk===k) o.classList.add('wrong'); });
+    if (k === q.javob) { correct++; $('score').textContent = '✓ ' + correct; }
   }
 
-  function next(){ playPop(); if (i===test.savollar.length-1) return finish(); i++; render(); }
+  function next(){ if (i === test.savollar.length-1) return finish(); i++; render(); }
+  function prev(){ if (i > 0) { i--; render(); } }
   function finish(){
-    $('quiz').classList.add('hidden'); $('result').classList.remove('hidden');
-    const total=test.savollar.length, pct=Math.round(correct/total*100);
+    $('quiz').classList.add('hidden'); $('bottomBar').classList.add('hidden'); $('result').classList.remove('hidden');
+    const total = test.savollar.length, pct = Math.round(correct/total*100);
     $('finalScore').textContent = correct + ' / ' + total;
-    $('finalText').textContent = 'To’g’ri javoblar: ' + pct + '%';
+    $('finalText').textContent = 'To‘g‘ri javoblar: ' + pct + '%';
+  }
+  function hint(){
+    const q = test.savollar[i];
+    const right = $('qcard').querySelector('.opt[data-k="'+q.javob+'"]');
+    if (!right) return;
+    right.classList.add('hinted');
+    toast('Maslahat: to‘g‘ri javob — ' + q.javob + '-variant');
+    setTimeout(()=>right.classList.remove('hinted'), 2500);
   }
 
-  $('next') && $('next').addEventListener('click', next);
+  $('nextBtn') && $('nextBtn').addEventListener('click', next);
+  $('prevBtn') && $('prevBtn').addEventListener('click', prev);
+  $('hintBtn') && $('hintBtn').addEventListener('click', hint);
+  $('menuBtn') && $('menuBtn').addEventListener('click', () => go(HOME));
   $('back').addEventListener('click', () => go(HOME));
-  $('again') && $('again').addEventListener('click', () => { i=0; correct=0; $('result').classList.add('hidden'); $('quiz').classList.remove('hidden'); render(); });
+  $('again') && $('again').addEventListener('click', () => {
+    i=0; correct=0; for(const k in answers) delete answers[k];
+    $('result').classList.add('hidden'); $('quiz').classList.remove('hidden'); $('bottomBar').classList.remove('hidden'); render();
+  });
   $('home') && $('home').addEventListener('click', () => go(HOME));
   $('home2') && $('home2').addEventListener('click', () => go(HOME));
 
