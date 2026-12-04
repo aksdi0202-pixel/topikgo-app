@@ -117,7 +117,11 @@
 
   function toggleSort() { asc = !asc; render(); }
 
-  function openTest(n) { soon(); }
+  function openTest(n) {
+    if (section === 'read') location.href = 'oqish-test.html?no=' + n + '&grade=2';
+    else if (section === 'listen') location.href = 'eshitish-test.html?no=' + n + '&grade=2';
+    else soon(); // Yozish hali tayyor emas
+  }
 
   function soon() {
     var t = document.getElementById('toast');

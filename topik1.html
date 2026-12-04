@@ -111,7 +111,10 @@
 
   function toggleSort() { asc = !asc; render(); }
 
-  function openTest(n) { soon(); }
+  function openTest(n) {
+    if (section === 'listen') location.href = 'eshitish-test.html?no=' + n + '&grade=1';
+    else location.href = 'oqish-test.html?no=' + n + '&grade=1';
+  }
 
   function soon() {
     var t = document.getElementById('toast');
