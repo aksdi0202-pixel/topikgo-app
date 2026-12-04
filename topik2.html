@@ -423,6 +423,16 @@
     }
   });
 
+  // Tinglash kartochkasini bosganda — o'sha testning Tinglash savollari (audio bilan) ochiladi
+  document.querySelectorAll('#listenList .card').forEach(card => {
+    const num = (card.querySelector('.num')?.textContent || '').replace('#', '').trim();
+    const head = card.querySelector('.card-head');
+    if (head && num) {
+      head.style.cursor = 'pointer';
+      head.addEventListener('click', () => { playPop(); location.href = 'eshitish-test.html?no=' + num + '&grade=2'; });
+    }
+  });
+
   // Hali tayyor bo'lmagan tugmalar (Tahlil/Tarjima/Lug'at, Tinglash, Yozish): "Tez orada" xabari
   let toastTimer = null;
   document.addEventListener('click', e => {
