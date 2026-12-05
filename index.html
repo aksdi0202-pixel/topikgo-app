@@ -133,12 +133,21 @@
     <a class="tile led" style="--c:#185FA5;--g:rgba(24,95,165,.45);--d:#042C53;" href="topik2-menu.html?v=1"><span class="t-title">TOPIK II</span><small>3–6-daraja</small></a>
     <button class="tile led tile-wide" style="--c:#D85A30;--g:rgba(216,90,48,.45);--d:#4A1B0C;" data-toggle="darslikSub" type="button" aria-expanded="false" aria-controls="darslikSub"><span class="t-title">TOPIK Darslik</span><small>1 dan 6 gacha</small></button>
     <div class="sub sub-3" id="darslikSub" hidden>
-      <a class="tile tile-coral tile-level" href="darslik.html?level=1&v=1"><span class="t-title">1-daraja</span></a>
-      <a class="tile tile-coral tile-level" href="darslik.html?level=2&v=1"><span class="t-title">2-daraja</span></a>
-      <button class="tile tile-coral tile-level" type="button"><span class="t-title">3-daraja</span></button>
-      <a class="tile tile-coral tile-level" href="darslik.html?level=4&v=1"><span class="t-title">4-daraja</span></a>
-      <a class="tile tile-coral tile-level" href="darslik.html?level=5&v=1"><span class="t-title">5-daraja</span></a>
-      <a class="tile tile-coral tile-level" href="darslik.html?level=6&v=1"><span class="t-title">6-daraja</span></a>
+      <button class="tile tile-coral tile-level" type="button" data-level="1"><span class="t-title">1-daraja</span></button>
+      <button class="tile tile-coral tile-level" type="button" data-level="2"><span class="t-title">2-daraja</span></button>
+      <button class="tile tile-coral tile-level" type="button" data-level="3"><span class="t-title">3-daraja</span></button>
+      <button class="tile tile-coral tile-level" type="button" data-level="4"><span class="t-title">4-daraja</span></button>
+      <button class="tile tile-coral tile-level" type="button" data-level="5"><span class="t-title">5-daraja</span></button>
+      <button class="tile tile-coral tile-level" type="button" data-level="6"><span class="t-title">6-daraja</span></button>
+    </div>
+    <div class="lvl-panel" id="lvlPanel" hidden>
+      <div class="lvl-title" id="lvlTitle"></div>
+      <div class="lvl-row">
+        <a class="lvl-item" id="lvlDars" href="#"><span>&#128218;</span><span>Darslik</span></a>
+        <a class="lvl-item" href="index.html"><span>&#127911;</span><span>Eshitish</span></a>
+        <a class="lvl-item" href="index.html"><span>&#128214;</span><span>O'qish</span></a>
+        <a class="lvl-item" id="lvlYoz" href="index.html"><span>&#9998;</span><span>Yozish</span></a>
+      </div>
     </div>
   </section>
   <section class="panel" id="p-lugat" hidden>
@@ -292,5 +301,28 @@
       });
     });
   </script>
+<style id="lvlCss">
+.lvl-panel{margin-top:12px;background:#FFFFFF;border:0.5px solid #F2E4D9;border-radius:20px;padding:12px;}
+.lvl-title{font-size:13px;color:#5E5A57;margin-bottom:8px;}
+.lvl-row{display:flex;justify-content:space-between;gap:6px;}
+.lvl-item{flex:1;background:#FAF6F2;border-radius:14px;padding:10px 2px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:#4A1B0C;text-decoration:none;}
+.lvl-item span:first-child{font-size:20px;line-height:1;}
+</style>
+<script>
+(function(){
+  var cur=null;
+  document.querySelectorAll('[data-level]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var n=b.getAttribute('data-level');
+      var pn=document.getElementById('lvlPanel');
+      if(cur===n && !pn.hidden){pn.hidden=true;cur=null;return;}
+      cur=n; pn.hidden=false;
+      document.getElementById('lvlTitle').textContent=n+'-daraja';
+      document.getElementById('lvlDars').href='darslik.html?level='+n+'&v=1';
+      document.getElementById('lvlYoz').style.display = (+n>=3)?'':'none';
+    });
+  });
+})();
+</script>
 </body>
 </html>
