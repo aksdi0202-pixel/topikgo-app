@@ -45,7 +45,7 @@
     <a class="sitem active" id="sitemDars"><span class="sico">&#128218;</span><span>Darslik</span></a>
     <a class="sitem" href="index.html"><span class="sico">&#127911;</span><span>Eshitish</span></a>
     <a class="sitem" href="index.html"><span class="sico">&#128214;</span><span>O'qish</span></a>
-    <a class="sitem" href="index.html"><span class="sico">&#9998;</span><span>Yozish</span></a>
+    <a class="sitem" id="sitemYozish" href="index.html"><span class="sico">&#9998;</span><span>Yozish</span></a>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -60,6 +60,7 @@
   var params = new URLSearchParams(location.search);
   var level = params.get('level') || '1';
   document.getElementById('sitemDars').href = 'darslik.html?level=' + level;
+  if (level === '1' || level === '2') document.getElementById('sitemYozish').style.display = 'none';
   document.getElementById('ttl').textContent = level + '-daraja';
   var path = document.getElementById('path');
   var W = 340, STEP = 110, H = LESSONS * STEP + 40;
