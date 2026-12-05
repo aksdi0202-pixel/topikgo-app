@@ -45,8 +45,9 @@
 <body>
 <div class="wave-view" id="waveView"><svg viewBox="0 0 380 420" aria-hidden="true"><path id="wavePath" fill="none" stroke="#F0D2BC" stroke-width="8" stroke-linecap="round"/></svg></div>
 <nav class="wnav" id="wnav">
-  <button class="wtab" id="wEsh" onclick="setWave('esh')"><span class="wi">&#127911;</span><span>Eshitish</span></button>
-  <button class="wtab" id="wOq" onclick="setWave('oq')"><span class="wi">&#128214;</span><span>O'qish</span></button>
+  <button class="wtab" id="wEsh" onclick="go('esh')"><span class="wi">&#127911;</span><span>Eshitish</span></button>
+  <button class="wtab" id="wOq" onclick="go('oq')"><span class="wi">&#128214;</span><span>O'qish</span></button>
+  <button class="wtab" id="wYoz" onclick="go('yoz')" style="display:none"><span class="wi">&#9998;</span><span>Yozish</span></button>
 </nav>
 <div class="wrap">
   <div class="top"><button class="back" aria-label="Orqaga" onclick="history.back()">&#8592;</button><span class="title" id="ttl">Darslik</span></div>
@@ -95,12 +96,51 @@
       view.appendChild(b);
     });
   }
-  if (level === '1' || level === '2') {
+  var LV_WAVES = {
+    '3': { d: "M80 200 C 40 185, 40 165, 40 150 C 40 135, 80 125, 80 110 C 80 95, 120 80, 120 65 C 120 50, 80 40, 80 25", pts: [[80,200],[40,150],[80,110],[120,65],[80,25]] },
+    '4': { d: "M30 200 C 45 195, 80 185, 95 170 C 110 155, 130 140, 130 115 C 130 90, 115 62, 95 60 C 75 58, 50 40, 45 25", pts: [[30,200],[95,170],[130,115],[95,60],[45,25]] },
+    '5': { d: "M80 200 C 50 190, 30 180, 30 162 C 30 140, 130 140, 130 120 C 130 95, 30 95, 30 70 C 30 50, 80 40, 80 25", pts: [[80,200],[30,162],[130,120],[30,70],[80,25]] },
+    '6': { d: "M40 200 C 100 195, 120 185, 120 170 C 120 150, 40 140, 40 110 C 40 85, 110 75, 110 50 C 110 30, 70 22, 60 18", pts: [[40,200],[120,170],[40,110],[110,50],[60,18]] }
+  };
+  function setLevelWave(mode) {
+    var L = LV_WAVES[level];
+    var mir = mode === 'oq', nar = mode === 'yoz';
+    function tx(x) { return mir ? 160 - x : (nar ? 80 + (x - 80) * 0.6 : x); }
+    var t = mir ? 'matrix(-1 0 0 1 160 0)' : (nar ? 'matrix(0.6 0 0 1 32 0)' : '');
+    var svg = document.querySelector('#waveView svg');
+    svg.setAttribute('viewBox', '0 0 160 220');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    var p = document.getElementById('wavePath');
+    p.setAttribute('d', L.d);
+    p.setAttribute('transform', t);
+    p.setAttribute('vector-effect', 'non-scaling-stroke');
+    document.getElementById('wEsh').classList.toggle('active', mode === 'esh');
+    document.getElementById('wOq').classList.toggle('active', mode === 'oq');
+    document.getElementById('wYoz').classList.toggle('active', mode === 'yoz');
+    var view = document.getElementById('waveView');
+    view.querySelectorAll('.wnode').forEach(function (n) { n.remove(); });
+    L.pts.forEach(function (q, i) {
+      var b = document.createElement('button');
+      b.className = 'wnode' + (i === 0 ? ' done' : '');
+      b.style.left = (tx(q[0]) / 160 * 100) + '%';
+      b.style.top = (q[1] / 220 * 100) + '%';
+      b.style.transform = 'translate(-50%,-50%)';
+      b.textContent = (i + 1);
+      b.onclick = function () { soon(); };
+      view.appendChild(b);
+    });
+  }
+  function go(mode) {
+    if (level === '1' || level === '2') setWave(mode === 'oq' ? 'oq' : 'esh');
+    else setLevelWave(mode);
+  }
+  if (level === '1' || level === '2' || LV_WAVES[level]) {
     document.getElementById('path').style.display = 'none';
     document.getElementById('sheetBtn').style.display = 'none';
     document.getElementById('waveView').style.display = 'block';
     document.getElementById('wnav').style.display = 'flex';
-    setWave('esh');
+    if (LV_WAVES[level]) document.getElementById('wYoz').style.display = '';
+    go('esh');
   }
   document.getElementById('ttl').textContent = level + '-daraja';
   var path = document.getElementById('path');
