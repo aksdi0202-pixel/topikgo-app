@@ -31,7 +31,7 @@
   .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); background: #1F1F1F; color: #FAF6F2; font-size: 13px; padding: 10px 16px; border-radius: 10px; opacity: 0; transition: opacity .2s; pointer-events: none; }
   .toast.show { opacity: 1; }
 <style id="waveCss">
-  .wave-view { position: relative; width: 100%; max-width: 380px; height: 420px; margin: 40px auto 0; display: none; }
+  .wave-view { position: relative; width: 100%; max-width: 380px; height: 420px; margin: 56px auto 0; display: none; }
   .wave-view svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
   .wnode { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: #F5EAE1; border: 2px solid #D85A30; color: #4A1B0C; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 500; cursor: pointer; font-family: inherit; }
   .wnode.done { background: #D85A30; color: #FFF8F5; border: none; box-shadow: 0 4px 0 #993C1D; }
@@ -111,7 +111,12 @@
   var WAVE_OQ = { d: "M190 360 C190 315 300 315 300 270 C300 230 190 230 190 190 C190 150 80 150 80 110 C80 70 190 70 190 30", pts: [[190,360],[300,270],[190,190],[80,110],[190,30]] };
   function setWave(mode) {
     var w = mode === 'oq' ? WAVE_OQ : WAVE_ESH;
-    document.getElementById('wavePath').setAttribute('d', w.d);
+    var sv = document.querySelector('#waveView svg');
+    sv.setAttribute('viewBox', '0 0 380 420');
+    sv.setAttribute('preserveAspectRatio', 'none');
+    var wp = document.getElementById('wavePath');
+    wp.removeAttribute('transform');
+    wp.setAttribute('d', w.d);
     document.getElementById('wEsh').classList.toggle('active', mode === 'esh');
     document.getElementById('wOq').classList.toggle('active', mode === 'oq');
     var view = document.getElementById('waveView');
@@ -119,8 +124,9 @@
     w.pts.forEach(function (p, i) {
       var b = document.createElement('button');
       b.className = 'wnode' + (i === 0 ? ' done' : '');
-      b.style.left = (p[0] - 28) + 'px';
-      b.style.top = (p[1] - 28) + 'px';
+      b.style.left = (p[0] / 380 * 100) + '%';
+      b.style.top = (p[1] / 420 * 100) + '%';
+      b.style.transform = 'translate(-50%,-50%)';
       b.textContent = (i + 1);
       b.onclick = function () { if (i === 0 && mode === 'esh') openStage(); else soon(); };
       view.appendChild(b);
