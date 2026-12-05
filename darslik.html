@@ -64,6 +64,36 @@
     <a class="sitem" id="sitemYozish" href="index.html"><span class="sico">&#9998;</span><span>Yozish</span></a>
   </div>
 </div>
+<div id="stageView" style="display:none;max-width:380px;margin:0 auto;padding:14px 16px;">
+  <div style="display:flex;align-items:center;gap:10px;padding:0 0 8px;">
+    <button class="back" aria-label="Orqaga" onclick="closeStage()" style="width:46px;height:46px;border:none;background:transparent;color:#4A1B0C;font-size:24px;font-weight:700;cursor:pointer;">&#8592;</button>
+    <span style="font-size:17px;font-weight:500;color:#4A1B0C;">1-bosqich</span>
+  </div>
+  <div style="background:#FFFFFF;border-radius:18px;border:0.5px solid #F2E4D9;padding:14px;display:flex;flex-direction:column;gap:10px;">
+    <div style="font-size:12px;color:#7A4B2A;padding:0 2px 2px;">Topik 1 dan to'g'ri testlardagi yig'ilgan</div>
+    <div style="background:#FAF6F2;border:0.5px solid #F2E4D9;border-radius:16px;padding:12px 14px;">
+      <div style="font-size:15px;font-weight:500;color:#4A1B0C;margin-bottom:10px;">Grammatika</div>
+      <div style="display:flex;gap:8px;">
+        <button class="stb" onclick="soon()">Video darslik</button>
+        <button class="stb" onclick="soon()">Mashq</button>
+      </div>
+    </div>
+    <div style="background:#FAF6F2;border:0.5px solid #F2E4D9;border-radius:16px;padding:12px 14px;">
+      <div style="font-size:15px;font-weight:500;color:#4A1B0C;margin-bottom:10px;">Lug'at</div>
+      <button class="stb" style="width:100%;" onclick="soon()">Lug'at mashqi</button>
+    </div>
+    <div style="background:#FAF6F2;border:0.5px solid #F2E4D9;border-radius:16px;padding:12px 14px;">
+      <div style="font-size:15px;font-weight:500;color:#4A1B0C;margin-bottom:10px;">Test</div>
+      <div style="display:flex;gap:8px;">
+        <button class="stb" onclick="soon()">Testni boshlash</button>
+        <button class="stb" onclick="soon()">Video tahlil</button>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+  .stb { flex: 1; font-family: inherit; font-size: 13px; padding: 8px; border-radius: 999px; border: 0.5px solid #F2E4D9; background: #F5EAE1; color: #6E4224; cursor: pointer; }
+</style>
 <div class="toast" id="toast"></div>
 <script>
   function toggleSheet() {
@@ -92,7 +122,7 @@
       b.style.left = (p[0] - 28) + 'px';
       b.style.top = (p[1] - 28) + 'px';
       b.textContent = (i + 1);
-      b.onclick = function () { soon(); };
+      b.onclick = function () { if (i === 0 && mode === 'esh') openStage(); else soon(); };
       view.appendChild(b);
     });
   }
@@ -168,6 +198,18 @@
     b.onclick = function () { soon(); };
     path.appendChild(b);
   });
+  function openStage() {
+    document.querySelector('.wrap').style.display = 'none';
+    document.getElementById('waveView').style.display = 'none';
+    document.getElementById('wnav').style.display = 'none';
+    document.getElementById('stageView').style.display = 'block';
+  }
+  function closeStage() {
+    document.getElementById('stageView').style.display = 'none';
+    document.querySelector('.wrap').style.display = '';
+    document.getElementById('waveView').style.display = 'block';
+    document.getElementById('wnav').style.display = 'flex';
+  }
   function soon() {
     var t = document.getElementById('toast');
     t.textContent = 'Bu dars hali tayyorlanmoqda';
