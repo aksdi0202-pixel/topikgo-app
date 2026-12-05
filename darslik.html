@@ -117,6 +117,7 @@
 </style>
 <div class="toast" id="toast"></div>
 <script>
+  if (sessionStorage.getItem('darslikOk') !== '1') { location.replace('darsliklar.html'); }
   function toggleSheet() {
     var sh = document.getElementById("sheet"), bg = document.getElementById("sheetBg");
     var open = !sh.classList.contains("show");

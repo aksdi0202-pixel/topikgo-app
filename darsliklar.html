@@ -30,6 +30,14 @@
 </head>
 <body>
   <div class="head"><button class="back" aria-label="Orqaga" onclick="location.href='index.html'">&#8592;</button><span class="title">TOPIK Darslik</span></div>
+  <div id="gate" style="display:none;max-width:320px;margin:40px auto 0;background:#FFFFFF;border:0.5px solid #F2E4D9;border-radius:20px;padding:20px;text-align:center;">
+    <div style="font-size:16px;font-weight:500;color:#4A1B0C;margin-bottom:6px;">Kodni kiriting</div>
+    <div style="font-size:12px;color:#7A4B2A;margin-bottom:14px;">Darslik bo'limiga kirish uchun kod kerak</div>
+    <input id="gcode" type="password" inputmode="numeric" maxlength="6" autocomplete="off" style="width:100%;font-size:18px;text-align:center;letter-spacing:6px;padding:10px;border-radius:12px;border:0.5px solid #E6D6C8;background:#FAF6F2;color:#4A1B0C;font-family:inherit;">
+    <div id="gerr" style="font-size:12px;color:#D85A30;min-height:18px;margin-top:6px;"></div>
+    <button id="gbtn" style="width:100%;margin-top:6px;font-family:inherit;font-size:14px;padding:10px;border-radius:999px;border:0.5px solid #D85A30;background:#D85A30;color:#FFF8F5;cursor:pointer;">Kirish</button>
+  </div>
+  <div id="content">
   <div class="list">
     <button class="lvl" data-level="1">
       <div class="lvl-top"><span class="lvl-name">1-daraja</span><span class="lvl-pct">0%</span></div>
@@ -71,7 +79,33 @@
       <a class="pitem" id="pYoz" href="index.html"><span class="pico">&#9998;</span><span>Yozish</span></a>
     </div>
   </div>
+  </div>
 <script>
+  var OK_KEY = 'darslikOk';
+  function unlock() {
+    document.getElementById('gate').style.display = 'none';
+    document.getElementById('content').style.display = '';
+  }
+  function tryCode() {
+    var inp = document.getElementById('gcode');
+    if (inp.value === '123456') {
+      sessionStorage.setItem(OK_KEY, '1');
+      inp.value = '';
+      document.getElementById('gerr').textContent = '';
+      unlock();
+    } else {
+      document.getElementById('gerr').textContent = "Kod noto'g'ri";
+    }
+  }
+  if (sessionStorage.getItem(OK_KEY) === '1') {
+    unlock();
+  } else {
+    document.getElementById('content').style.display = 'none';
+    document.getElementById('gate').style.display = 'block';
+  }
+  document.getElementById('gbtn').addEventListener('click', tryCode);
+  document.getElementById('gcode').addEventListener('keydown', function (e) { if (e.key === 'Enter') tryCode(); });
+  document.getElementById('gcode').addEventListener('input', function () { document.getElementById('gerr').textContent = ''; });
   document.querySelectorAll('[data-level]').forEach(function (b) {
     b.addEventListener('click', function () {
       var n = b.getAttribute('data-level');
