@@ -38,8 +38,11 @@
   .ptitle { font-size:16px; font-weight:700; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .pstatus { font-size:13px; color:var(--muted); margin-top:2px; }
   .pchev { border:none; background:transparent; color:var(--ink); cursor:pointer; padding:4px; display:grid; place-items:center; flex:0 0 auto; }
-  .pchev svg { transition:transform .25s; }
-  .player.collapsed .pchev svg { transform:rotate(180deg); }
+  .player.collapsed .pchev { display:none; }
+  .pmini { display:none; width:42px; height:42px; flex:0 0 42px; border-radius:50%; border:none;
+    background:var(--brown); color:#fff; font-size:16px; cursor:pointer; place-items:center; }
+  .player.collapsed .pmini { display:grid; }
+  .player.collapsed .picon { border-radius:50%; }
   .pbody { margin-top:16px; }
   .player.collapsed .pbody { display:none; }
   .seek { position:relative; height:10px; background:var(--white); border-radius:10px; cursor:pointer; }
@@ -150,9 +153,10 @@
             <div class="ptitle" id="ptitle">한국어능력시험</div>
             <div class="pstatus" id="pstatus">Tayyor</div>
           </div>
-          <button class="pchev" id="pchev" aria-label="Ochish yoki yig'ish">
+          <button class="pchev" id="pchev" aria-label="Yig'ish">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
           </button>
+          <button class="pmini" id="miniPlay" aria-label="Eshitish yoki to'xtatish">&#9654;</button>
         </div>
         <div class="pbody">
           <div class="seek" id="seek"><i id="seekfill"></i><span class="dot" id="seekdot"></span></div>
@@ -264,16 +268,16 @@
     $('seekfill').style.width = p + '%';
     if ($('seekdot')) $('seekdot').style.left = p + '%';
   }
-  $('play') && $('play').addEventListener('click', () => {
-    if (aud.paused) { aud.play().catch(()=>{}); $('play').innerHTML = PAUSE; }
-    else { aud.pause(); $('play').innerHTML = PLAY; }
-  });
+  function setPlayIcon(){ const ic = aud.paused ? PLAY : PAUSE; $('play').innerHTML = ic; $('miniPlay').innerHTML = ic; }
+  function toggleAudio(){ if (aud.paused) aud.play().catch(()=>{}); else aud.pause(); setPlayIcon(); }
+  $('play') && $('play').addEventListener('click', toggleAudio);
+  $('miniPlay') && $('miniPlay').addEventListener('click', e => { e.stopPropagation(); toggleAudio(); });
   aud.addEventListener('timeupdate', updTime);
   aud.addEventListener('loadedmetadata', updTime);
   aud.addEventListener('waiting', () => setStatus('Yuklanmoqda…'));
-  aud.addEventListener('playing', () => { setStatus('Eshitilmoqda…'); $('play').innerHTML = PAUSE; });
-  aud.addEventListener('pause',   () => { if (!aud.ended) setStatus('To\'xtatildi'); $('play').innerHTML = PLAY; });
-  aud.addEventListener('ended',   () => { setStatus('Tugadi'); $('play').innerHTML = PLAY; });
+  aud.addEventListener('playing', () => { setStatus('Eshitilmoqda…'); setPlayIcon(); });
+  aud.addEventListener('pause',   () => { if (!aud.ended) setStatus('To\'xtatildi'); setPlayIcon(); });
+  aud.addEventListener('ended',   () => { setStatus('Tugadi'); setPlayIcon(); });
   aud.addEventListener('error',   () => setStatus('Audio yuklanmadi'));
 
   // Seek (bosish + sudrash)
