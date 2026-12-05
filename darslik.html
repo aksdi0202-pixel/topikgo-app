@@ -70,6 +70,7 @@
   <div style="font-size:17px;font-weight:500;color:#4A1B0C;margin:0 2px 2px;">1-bosqich</div>
   <div style="display:flex;flex-direction:column;gap:10px;">
     <div style="font-size:12px;color:#7A4B2A;padding:0 2px 2px;">Topik 1 dan to'g'ri testlardagi yig'ilgan</div>
+    <button class="stb" style="width:100%;padding:12px;font-size:14px;font-weight:500;" onclick="openStrategy()">Test yechish strategiyasi</button>
     <div style="background:#FAF6F2;border:0.5px solid #F2E4D9;border-radius:16px;padding:12px 14px;">
       <div style="font-size:15px;font-weight:500;color:#4A1B0C;margin-bottom:10px;">Grammatika</div>
       <div style="display:flex;gap:8px;">
@@ -87,6 +88,27 @@
         <button class="stb" onclick="soon()">Testni boshlash</button>
         <button class="stb" onclick="soon()">Video tahlil</button>
       </div>
+    </div>
+  </div>
+</div>
+<div class="sheet" id="strategySheet">
+  <div class="grip"></div>
+  <div style="display:flex;align-items:center;gap:8px;margin:0 2px 10px;">
+    <button onclick="closeStrategy()" aria-label="Orqaga" style="border:none;background:transparent;color:#4A1B0C;font-size:20px;font-weight:700;cursor:pointer;padding:0 6px 0 0;">&#8592;</button>
+    <span style="font-size:16px;font-weight:500;color:#4A1B0C;">Test yechish strategiyasi</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px;">
+    <div style="background:#FAF6F2;border:0.5px solid #F2E4D9;border-radius:16px;padding:12px 14px;">
+      <div style="font-size:14px;font-weight:500;color:#4A1B0C;margin-bottom:6px;">Testda nimalar bo'ladi</div>
+      <div style="font-size:12px;color:#7A4B2A;line-height:1.6;">Namuna matn: savol turlari va savollar soni shu yerda ko'rsatiladi.</div>
+    </div>
+    <div style="background:#FAF6F2;border:0.5px solid #F2E4D9;border-radius:16px;padding:12px 14px;">
+      <div style="font-size:14px;font-weight:500;color:#4A1B0C;margin-bottom:6px;">Asosiy yechish usuli</div>
+      <div style="font-size:12px;color:#7A4B2A;line-height:1.6;">Namuna matn: qanday o'qish va javob tanlash tartibi shu yerda yoziladi.</div>
+    </div>
+    <div style="background:#FAF6F2;border:0.5px solid #F2E4D9;border-radius:16px;padding:12px 14px;">
+      <div style="font-size:14px;font-weight:500;color:#4A1B0C;margin-bottom:6px;">Namuna</div>
+      <div style="font-size:12px;color:#7A4B2A;line-height:1.6;">Bitta to'liq misol: savol, variantlar va to'g'ri yechim.</div>
     </div>
   </div>
 </div>
@@ -206,6 +228,12 @@
   function openStage() {
     document.getElementById('stageSheet').classList.add('show');
     document.getElementById('stageBg').classList.add('show');
+  }
+  function openStrategy() {
+    document.getElementById('strategySheet').classList.add('show');
+  }
+  function closeStrategy() {
+    document.getElementById('strategySheet').classList.remove('show');
   }
   function closeStage() {
     document.getElementById('stageSheet').classList.remove('show');
