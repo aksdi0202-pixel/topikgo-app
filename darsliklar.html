@@ -89,7 +89,7 @@
   function tryCode() {
     var inp = document.getElementById('gcode');
     if (inp.value === '123456') {
-      sessionStorage.setItem(OK_KEY, '1');
+      localStorage.setItem(OK_KEY, '1');
       inp.value = '';
       document.getElementById('gerr').textContent = '';
       unlock();
@@ -97,7 +97,7 @@
       document.getElementById('gerr').textContent = "Kod noto'g'ri";
     }
   }
-  if (sessionStorage.getItem(OK_KEY) === '1') {
+  if (localStorage.getItem(OK_KEY) === '1') {
     unlock();
   } else {
     document.getElementById('content').style.display = 'none';
