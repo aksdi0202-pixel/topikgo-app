@@ -314,12 +314,12 @@
   document.querySelectorAll('[data-level]').forEach(function(b){
     b.addEventListener('click',function(){
       var n=b.getAttribute('data-level');
-      if(n==='1'||n==='2'){location.href='darslik.html?level='+n+'&v=1';return;}
+      if(n==='1'||n==='2'){location.href='darslik.html?level='+n+'&v=2';return;}
       var pn=document.getElementById('lvlPanel');
       if(cur===n && !pn.hidden){pn.hidden=true;cur=null;return;}
       cur=n; pn.hidden=false;
       document.getElementById('lvlTitle').textContent=n+'-daraja';
-      document.getElementById('lvlDars').href='darslik.html?level='+n+'&v=1';
+      document.getElementById('lvlDars').href='darslik.html?level='+n+'&v=2';
       document.getElementById('lvlYoz').style.display = (+n>=3)?'':'none';
     });
   });
