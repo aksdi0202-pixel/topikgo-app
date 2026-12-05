@@ -17,10 +17,17 @@
   .node { position: absolute; width: 60px; height: 60px; margin-left: -30px; border-radius: 50%; background: #F5EAE1; border: 2px solid #D85A30; color: #4A1B0C; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 500; cursor: pointer; }
   .node.done { background: #D85A30; color: #FFF8F5; box-shadow: 0 4px 0 #993C1D; }
   .node.locked { opacity: 0.45; }
-  .tabs { position: fixed; left: 16px; right: 16px; bottom: calc(12px + env(safe-area-inset-bottom)); background: #FFFFFF; border-radius: 999px; padding: 5px; border: 0.5px solid #F2E4D9; display: flex; justify-content: space-around; }
-  .tab { flex: 1; border: none; background: transparent; color: #5E5A57; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 12px; border-radius: 999px; font-family: inherit; font-size: 12px; cursor: pointer; }
-  .tab .ico { font-size: 16px; line-height: 1; }
-  .tab.active { background: #F5EAE1; color: #6E4224; font-weight: 500; }
+  .tabs-old { position: fixed; left: 16px; right: 16px; bottom: calc(12px + env(safe-area-inset-bottom)); background: #FFFFFF; border-radius: 999px; padding: 5px; border: 0.5px solid #F2E4D9; display: flex; justify-content: space-around; }
+  .tabs-btn { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom)); background: #FFFFFF; border: 0.5px solid #F2E4D9; border-radius: 999px; padding: 10px 22px; font-family: inherit; font-size: 14px; color: #4A1B0C; font-weight: 500; cursor: pointer; z-index: 20; }
+  .sheet-bg { position: fixed; inset: 0; background: rgba(43,38,35,0.25); display: none; z-index: 30; }
+  .sheet-bg.show { display: block; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 24px 24px 0 0; padding: 16px 14px calc(22px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 16px rgba(0,0,0,0.08); transform: translateY(100%); transition: transform .3s ease; z-index: 40; }
+  .sheet.show { transform: translateY(0); }
+  .grip { width: 40px; height: 4px; border-radius: 999px; background: #E6D6C8; margin: 0 auto 14px; }
+  .sheet-row { display: flex; justify-content: space-between; gap: 6px; }
+  .sitem { flex: 1; background: #FAF6F2; border-radius: 16px; padding: 12px 2px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: #4A1B0C; text-decoration: none; }
+  .sitem.active { background: #F5EAE1; font-weight: 500; }
+  .sico { font-size: 22px; line-height: 1; }
   .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); background: #1F1F1F; color: #FAF6F2; font-size: 13px; padding: 10px 16px; border-radius: 10px; opacity: 0; transition: opacity .2s; pointer-events: none; }
   .toast.show { opacity: 1; }
 </style>
@@ -30,16 +37,29 @@
   <div class="top"><button class="back" aria-label="Orqaga" onclick="history.back()">&#8592;</button><span class="title" id="ttl">Darslik</span></div>
   <div class="path" id="path"></div>
 </div>
-<nav class="tabs">
-  <button class="tab" onclick="location.href='index.html'"><span class="ico">&#128214;</span><span>O'qish</span></button>
-  <button class="tab" onclick="location.href='index.html'"><span class="ico">&#127911;</span><span>Eshitish</span></button>
-  <button class="tab active"><span class="ico">&#128218;</span><span>Darslik</span></button>
-</nav>
+<button class="tabs-btn" id="sheetBtn" onclick="toggleSheet()">Bo'limlar &#9652;</button>
+<div class="sheet-bg" id="sheetBg" onclick="toggleSheet()"></div>
+<div class="sheet" id="sheet">
+  <div class="grip"></div>
+  <div class="sheet-row">
+    <a class="sitem active" id="sitemDars"><span class="sico">&#128218;</span><span>Darslik</span></a>
+    <a class="sitem" href="index.html"><span class="sico">&#127911;</span><span>Eshitish</span></a>
+    <a class="sitem" href="index.html"><span class="sico">&#128214;</span><span>O'qish</span></a>
+    <a class="sitem" href="index.html"><span class="sico">&#9998;</span><span>Yozish</span></a>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 <script>
+  function toggleSheet() {
+    var sh = document.getElementById("sheet"), bg = document.getElementById("sheetBg");
+    var open = !sh.classList.contains("show");
+    sh.classList.toggle("show", open); bg.classList.toggle("show", open);
+    document.getElementById("sheetBtn").innerHTML = open ? "Yopish &#9662;" : "Bo'limlar &#9652;";
+  }
   var LESSONS = 8;
   var params = new URLSearchParams(location.search);
   var level = params.get('level') || '1';
+  document.getElementById('sitemDars').href = 'darslik.html?level=' + level;
   document.getElementById('ttl').textContent = level + '-daraja';
   var path = document.getElementById('path');
   var W = 340, STEP = 110, H = LESSONS * STEP + 40;
