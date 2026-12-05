@@ -64,12 +64,11 @@
     <a class="sitem" id="sitemYozish" href="index.html"><span class="sico">&#9998;</span><span>Yozish</span></a>
   </div>
 </div>
-<div id="stageView" style="display:none;max-width:380px;margin:0 auto;padding:14px 16px;">
-  <div style="display:flex;align-items:center;gap:10px;padding:0 0 8px;">
-    <button class="back" aria-label="Orqaga" onclick="closeStage()" style="width:46px;height:46px;border:none;background:transparent;color:#4A1B0C;font-size:24px;font-weight:700;cursor:pointer;">&#8592;</button>
-    <span style="font-size:17px;font-weight:500;color:#4A1B0C;">1-bosqich</span>
-  </div>
-  <div style="background:#FFFFFF;border-radius:18px;border:0.5px solid #F2E4D9;padding:14px;display:flex;flex-direction:column;gap:10px;">
+<div class="sheet-bg" id="stageBg" onclick="closeStage()"></div>
+<div class="sheet" id="stageSheet">
+  <div class="grip"></div>
+  <div style="font-size:17px;font-weight:500;color:#4A1B0C;margin:0 2px 2px;">1-bosqich</div>
+  <div style="display:flex;flex-direction:column;gap:10px;">
     <div style="font-size:12px;color:#7A4B2A;padding:0 2px 2px;">Topik 1 dan to'g'ri testlardagi yig'ilgan</div>
     <div style="background:#FAF6F2;border:0.5px solid #F2E4D9;border-radius:16px;padding:12px 14px;">
       <div style="font-size:15px;font-weight:500;color:#4A1B0C;margin-bottom:10px;">Grammatika</div>
@@ -205,16 +204,12 @@
     path.appendChild(b);
   });
   function openStage() {
-    document.querySelector('.wrap').style.display = 'none';
-    document.getElementById('waveView').style.display = 'none';
-    document.getElementById('wnav').style.display = 'none';
-    document.getElementById('stageView').style.display = 'block';
+    document.getElementById('stageSheet').classList.add('show');
+    document.getElementById('stageBg').classList.add('show');
   }
   function closeStage() {
-    document.getElementById('stageView').style.display = 'none';
-    document.querySelector('.wrap').style.display = '';
-    document.getElementById('waveView').style.display = 'block';
-    document.getElementById('wnav').style.display = 'flex';
+    document.getElementById('stageSheet').classList.remove('show');
+    document.getElementById('stageBg').classList.remove('show');
   }
   function soon() {
     var t = document.getElementById('toast');
