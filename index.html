@@ -132,7 +132,7 @@
     <a class="tile led" style="--c:#1D9E75;--g:rgba(29,158,117,.45);--d:#04342C;" href="topik1.html?v=2"><span class="t-title">TOPIK I</span><small>1–2-daraja</small></a>
     <a class="tile led" style="--c:#185FA5;--g:rgba(24,95,165,.45);--d:#042C53;" href="topik2-menu.html?v=1"><span class="t-title">TOPIK II</span><small>3–6-daraja</small></a>
     <button class="tile led tile-wide" style="--c:#D85A30;--g:rgba(216,90,48,.45);--d:#4A1B0C;" data-toggle="darslikSub" type="button" aria-expanded="false" aria-controls="darslikSub"><span class="t-title">TOPIK Darslik</span><small>1 dan 6 gacha</small></button>
-    <div class="sub sub-3" id="darslikSub" hidden>
+    <div class="sub sub-3 dsc-screen" id="darslikSub" hidden><div class="dsc-head"><button class="dsc-back" type="button" aria-label="Orqaga" onclick="var d=document.getElementById('darslikSub');d.hidden=true;document.querySelector('[data-toggle=darslikSub]').setAttribute('aria-expanded','false');">&#8592;</button><span class="dsc-title">TOPIK Darslik</span></div>
       <button class="tile tile-coral tile-level" type="button" data-level="1"><span class="t-title">1-daraja</span></button>
       <button class="tile tile-coral tile-level" type="button" data-level="2"><span class="t-title">2-daraja</span></button>
       <button class="tile tile-coral tile-level" type="button" data-level="3"><span class="t-title">3-daraja</span></button>
@@ -324,5 +324,12 @@
   });
 })();
 </script>
+<style id="dscCss">
+.dsc-screen{position:fixed;inset:0;background:#FAF6F2;z-index:200;overflow:auto;padding:14px 16px 40px;display:block;}
+.dsc-screen[hidden]{display:none !important;}
+.dsc-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.dsc-back{width:46px;height:46px;border:none;background:transparent;color:#4A1B0C;font-size:28px;font-weight:700;cursor:pointer;}
+.dsc-title{font-size:18px;font-weight:500;color:#1F1F1F;}
+</style>
 </body>
 </html>
