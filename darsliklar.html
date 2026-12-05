@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>TOPIK Darslik</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #FAF6F2; font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; color: #1F1F1F; min-height: 100vh; padding: 14px 16px 40px; }
+  .head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .back { width: 46px; height: 46px; border: none; background: transparent; color: #4A1B0C; font-size: 28px; font-weight: 700; cursor: pointer; }
+  .title { font-size: 18px; font-weight: 500; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .lvl { background: #FAECE7; border: 2px solid #F0997B; border-radius: 18px; padding: 24px 8px; text-align: center; font-size: 16px; color: #4A1B0C; box-shadow: 0 6px 0 #F5C4B3; cursor: pointer; font-family: inherit; }
+  .panel { grid-column: 1 / -1; margin-top: 8px; background: #FFFFFF; border: 0.5px solid #F2E4D9; border-radius: 20px; padding: 12px; }
+  .panel[hidden] { display: none; }
+  .ptitle { font-size: 13px; color: #5E5A57; margin-bottom: 8px; }
+  .prow { display: flex; justify-content: space-between; gap: 6px; }
+  .pitem { flex: 1; background: #FAF6F2; border-radius: 14px; padding: 10px 2px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: #4A1B0C; text-decoration: none; }
+  .pitem.active { background: #F5EAE1; font-weight: 500; }
+  .pico { font-size: 20px; line-height: 1; }
+</style>
+</head>
+<body>
+  <div class="head"><button class="back" aria-label="Orqaga" onclick="location.href='index.html'">&#8592;</button><span class="title">TOPIK Darslik</span></div>
+  <div class="grid">
+    <button class="lvl" data-level="1">1-daraja</button>
+    <button class="lvl" data-level="2">2-daraja</button>
+    <button class="lvl" data-level="3">3-daraja</button>
+    <button class="lvl" data-level="4">4-daraja</button>
+    <button class="lvl" data-level="5">5-daraja</button>
+    <button class="lvl" data-level="6">6-daraja</button>
+    <div class="panel" id="panel" hidden>
+      <div class="ptitle" id="ptitle"></div>
+      <div class="prow">
+        <a class="pitem active" id="pDars" href="#"><span class="pico">&#128218;</span><span>Darslik</span></a>
+        <a class="pitem" href="index.html"><span class="pico">&#127911;</span><span>Eshitish</span></a>
+        <a class="pitem" href="index.html"><span class="pico">&#128214;</span><span>O'qish</span></a>
+        <a class="pitem" id="pYoz" href="index.html"><span class="pico">&#9998;</span><span>Yozish</span></a>
+      </div>
+    </div>
+  </div>
+<script>
+  document.querySelectorAll('[data-level]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var n = b.getAttribute('data-level');
+      if (n === '1' || n === '2') { location.href = 'darslik.html?level=' + n + '&v=1'; return; }
+      var p = document.getElementById('panel');
+      p.hidden = false;
+      document.getElementById('ptitle').textContent = n + '-daraja';
+      document.getElementById('pDars').href = 'darslik.html?level=' + n + '&v=1';
+      document.getElementById('pYoz').style.display = '';
+      p.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  });
+  if (window.Telegram && Telegram.WebApp) { Telegram.WebApp.ready(); Telegram.WebApp.expand(); }
+</script>
+</body>
+</html>
