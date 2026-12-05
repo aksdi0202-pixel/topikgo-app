@@ -48,12 +48,12 @@
 
   <div class="hero">
     <div class="hero-head">
-      <span class="hero-icon" id="heroIcon">&#128214;</span>
-      <span class="hero-title" id="heroTitle">O'qish &bull; 12 ta test</span>
+      <span class="hero-icon" id="heroIcon">&#127911;</span>
+      <span class="hero-title" id="heroTitle">Tinglash &bull; 12 ta test</span>
     </div>
-    <p class="hero-desc" id="heroDesc">Mashq to'plamini tanlang va o'qish bo'limini davom ettiring.</p>
+    <p class="hero-desc" id="heroDesc">Mashq to'plamini tanlang va tinglash bo'limini davom ettiring.</p>
     <div class="badges">
-      <button class="badge" id="heroBadgeType">O'qish</button>
+      <button class="badge" id="heroBadgeType">Tinglash</button>
       <button class="badge">12 ta test</button>
       <button class="badge" onclick="toggleSort()">&#8593; Saralash</button>
     </div>
@@ -63,15 +63,15 @@
 </div>
 
 <nav class="tabs" id="tabsNav">
-  <button class="tab active" id="tabRead" onclick="setSection('read')"><span class="ico">&#128214;</span><span class="lbl">O'qish</span></button>
-  <button class="tab" id="tabListen" onclick="setSection('listen')"><span class="ico">&#127911;</span><span class="lbl">Tinglash</span></button>
+  <button class="tab active" id="tabListen" onclick="setSection('listen')"><span class="ico">&#127911;</span><span class="lbl">Tinglash</span></button>
+  <button class="tab" id="tabRead" onclick="setSection('read')"><span class="ico">&#128214;</span><span class="lbl">O'qish</span></button>
 </nav>
 
 <div class="toast" id="toast"></div>
 
 <script>
   var TESTS = [35, 36, 37, 41, 47, 52, 60, 64, 83, 91, 96, 102];
-  var section = 'read';
+  var section = 'listen';
   var asc = true;
 
   function render() {
