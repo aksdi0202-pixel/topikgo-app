@@ -184,7 +184,7 @@
       b.style.top = (q[1] / 220 * 100) + '%';
       b.style.transform = 'translate(-50%,-50%)';
       b.textContent = (i + 1);
-      b.onclick = function () { soon(); };
+      b.onclick = function () { if (i === 0 && mode === 'esh') openStage(); else soon(); };
       view.appendChild(b);
     });
   }
@@ -192,8 +192,7 @@
     if (level === '1' || level === '2') setWave(mode === 'oq' ? 'oq' : 'esh');
     else setLevelWave(mode);
   }
-  if (level === '1' || level === '2' || LV_WAVES[level]) {
-    document.getElementById('path').style.display = 'none';
+  if (level === '1' || level === '2' || LV_WAVES[level]) {    document.getElementById('path').style.display = 'none';
     document.getElementById('sheetBtn').style.display = 'none';
     document.getElementById('waveView').style.display = 'block';
     document.getElementById('wnav').style.display = 'flex';

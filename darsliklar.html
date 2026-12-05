@@ -109,13 +109,7 @@
   document.querySelectorAll('[data-level]').forEach(function (b) {
     b.addEventListener('click', function () {
       var n = b.getAttribute('data-level');
-      if (n === '1' || n === '2') { location.href = 'darslik.html?level=' + n + '&v=2'; return; }
-      var p = document.getElementById('panel');
-      p.hidden = false;
-      document.getElementById('ptitle').textContent = n + '-daraja';
-      document.getElementById('pDars').href = 'darslik.html?level=' + n + '&v=2';
-      document.getElementById('pYoz').style.display = '';
-      p.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      location.href = 'darslik.html?level=' + n + '&v=2';
     });
   });
   if (window.Telegram && Telegram.WebApp) { Telegram.WebApp.ready(); Telegram.WebApp.expand(); }
