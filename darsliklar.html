@@ -12,20 +12,15 @@
   .back { width: 46px; height: 46px; border: none; background: transparent; color: #4A1B0C; font-size: 28px; font-weight: 700; cursor: pointer; }
   .title { font-size: 18px; font-weight: 500; }
   .list { display: flex; flex-direction: column; gap: 10px; max-width: 420px; margin: 0 auto; }
-  .lvl { display: block; width: 100%; text-align: left; font-family: inherit; background: #FFFFFF; border: 0.5px solid #F2E4D9; border-left: 4px solid #D85A30; border-radius: 16px; padding: 12px 14px; cursor: pointer; color: #4A1B0C; }
-  .lvl-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
-  .lvl-name { font-size: 15px; font-weight: 500; }
-  .lvl-pct { font-size: 13px; font-weight: 500; color: #D85A30; }
-  .bar { height: 6px; border-radius: 999px; background: #F5EAE1; overflow: hidden; }
-  .bar > div { height: 100%; background: #D85A30; }
-  .lvl-meta { display: flex; justify-content: space-between; font-size: 12px; color: #7A4B2A; margin-top: 8px; gap: 8px; }
-  .panel { max-width: 420px; margin: 8px auto 0; background: #FFFFFF; border: 0.5px solid #F2E4D9; border-radius: 20px; padding: 12px; }
-  .panel[hidden] { display: none; }
-  .ptitle { font-size: 13px; color: #5E5A57; margin-bottom: 8px; }
-  .prow { display: flex; justify-content: space-between; gap: 6px; }
-  .pitem { flex: 1; background: #FAF6F2; border-radius: 14px; padding: 10px 2px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: #4A1B0C; text-decoration: none; }
-  .pitem.active { background: #F5EAE1; font-weight: 500; }
-  .pico { font-size: 20px; line-height: 1; }
+  .group { font-size: 12px; font-weight: 500; color: #7A4B2A; padding: 10px 4px 0; }
+  .group span { font-weight: 400; }
+  .lvl { display: flex; align-items: center; gap: 14px; width: 100%; font-family: inherit; text-align: left; background: #FFFFFF; border: 1px solid #E9A188; border-radius: 16px; box-shadow: 0 2px 0 #F5C4B3; padding: 12px 14px; cursor: pointer; color: #4A1B0C; }
+  .lvl:active { transform: translateY(1px); box-shadow: 0 1px 0 #F5C4B3; }
+  .ring { width: 50px; height: 50px; flex-shrink: 0; }
+  .lvl-body { flex: 1; min-width: 0; }
+  .lvl-name { display: block; font-size: 16px; font-weight: 500; color: #4A1B0C; }
+  .lvl-meta { display: block; font-size: 12px; color: #7A4B2A; margin-top: 2px; }
+  .arrow { font-size: 22px; color: #D85A30; font-weight: 500; }
 </style>
 </head>
 <body>
@@ -39,45 +34,39 @@
   </div>
   <div id="content">
   <div class="list">
+    <div class="group">초급 수준 <span>· Boshlang'ich daraja</span></div>
     <button class="lvl" data-level="1">
-      <div class="lvl-top"><span class="lvl-name">1-daraja</span><span class="lvl-pct">0%</span></div>
-      <div class="bar"><div style="width:0%"></div></div>
-      <div class="lvl-meta"><span>Eshitish, O'qish, Grammatika, Test</span><span>0 / 5 dars</span></div>
+      <svg class="ring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="22" fill="none" stroke="#F5EAE1" stroke-width="6"/><circle cx="27" cy="27" r="22" fill="none" stroke="#D85A30" stroke-width="6" stroke-dasharray="0 138" transform="rotate(-90 27 27)" stroke-linecap="round"/><text x="27" y="31" font-size="12" text-anchor="middle" fill="#4A1B0C">0%</text></svg>
+      <span class="lvl-body"><span class="lvl-name">1-daraja</span><span class="lvl-meta">Boshlanmagan · 5 ta dars</span></span>
+      <span class="arrow">&#8250;</span>
     </button>
     <button class="lvl" data-level="2">
-      <div class="lvl-top"><span class="lvl-name">2-daraja</span><span class="lvl-pct">0%</span></div>
-      <div class="bar"><div style="width:0%"></div></div>
-      <div class="lvl-meta"><span>Eshitish, O'qish, Grammatika, Test</span><span>0 / 5 dars</span></div>
+      <svg class="ring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="22" fill="none" stroke="#F5EAE1" stroke-width="6"/><circle cx="27" cy="27" r="22" fill="none" stroke="#D85A30" stroke-width="6" stroke-dasharray="0 138" transform="rotate(-90 27 27)" stroke-linecap="round"/><text x="27" y="31" font-size="12" text-anchor="middle" fill="#4A1B0C">0%</text></svg>
+      <span class="lvl-body"><span class="lvl-name">2-daraja</span><span class="lvl-meta">Boshlanmagan · 5 ta dars</span></span>
+      <span class="arrow">&#8250;</span>
     </button>
+    <div class="group">중급 수준 <span>· O'rta daraja</span></div>
     <button class="lvl" data-level="3">
-      <div class="lvl-top"><span class="lvl-name">3-daraja</span><span class="lvl-pct">0%</span></div>
-      <div class="bar"><div style="width:0%"></div></div>
-      <div class="lvl-meta"><span>Eshitish, O'qish, Yozish, Grammatika, Test</span><span>0 / 5 dars</span></div>
+      <svg class="ring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="22" fill="none" stroke="#F5EAE1" stroke-width="6"/><circle cx="27" cy="27" r="22" fill="none" stroke="#D85A30" stroke-width="6" stroke-dasharray="0 138" transform="rotate(-90 27 27)" stroke-linecap="round"/><text x="27" y="31" font-size="12" text-anchor="middle" fill="#4A1B0C">0%</text></svg>
+      <span class="lvl-body"><span class="lvl-name">3-daraja</span><span class="lvl-meta">Boshlanmagan · 5 ta dars</span></span>
+      <span class="arrow">&#8250;</span>
     </button>
     <button class="lvl" data-level="4">
-      <div class="lvl-top"><span class="lvl-name">4-daraja</span><span class="lvl-pct">0%</span></div>
-      <div class="bar"><div style="width:0%"></div></div>
-      <div class="lvl-meta"><span>Eshitish, O'qish, Yozish, Grammatika, Test</span><span>0 / 5 dars</span></div>
+      <svg class="ring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="22" fill="none" stroke="#F5EAE1" stroke-width="6"/><circle cx="27" cy="27" r="22" fill="none" stroke="#D85A30" stroke-width="6" stroke-dasharray="0 138" transform="rotate(-90 27 27)" stroke-linecap="round"/><text x="27" y="31" font-size="12" text-anchor="middle" fill="#4A1B0C">0%</text></svg>
+      <span class="lvl-body"><span class="lvl-name">4-daraja</span><span class="lvl-meta">Boshlanmagan · 5 ta dars</span></span>
+      <span class="arrow">&#8250;</span>
     </button>
+    <div class="group">고급 수준 <span>· Yuqori daraja</span></div>
     <button class="lvl" data-level="5">
-      <div class="lvl-top"><span class="lvl-name">5-daraja</span><span class="lvl-pct">0%</span></div>
-      <div class="bar"><div style="width:0%"></div></div>
-      <div class="lvl-meta"><span>Eshitish, O'qish, Yozish, Grammatika, Test</span><span>0 / 5 dars</span></div>
+      <svg class="ring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="22" fill="none" stroke="#F5EAE1" stroke-width="6"/><circle cx="27" cy="27" r="22" fill="none" stroke="#D85A30" stroke-width="6" stroke-dasharray="0 138" transform="rotate(-90 27 27)" stroke-linecap="round"/><text x="27" y="31" font-size="12" text-anchor="middle" fill="#4A1B0C">0%</text></svg>
+      <span class="lvl-body"><span class="lvl-name">5-daraja</span><span class="lvl-meta">Boshlanmagan · 5 ta dars</span></span>
+      <span class="arrow">&#8250;</span>
     </button>
     <button class="lvl" data-level="6">
-      <div class="lvl-top"><span class="lvl-name">6-daraja</span><span class="lvl-pct">0%</span></div>
-      <div class="bar"><div style="width:0%"></div></div>
-      <div class="lvl-meta"><span>Eshitish, O'qish, Yozish, Grammatika, Test</span><span>0 / 5 dars</span></div>
+      <svg class="ring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="22" fill="none" stroke="#F5EAE1" stroke-width="6"/><circle cx="27" cy="27" r="22" fill="none" stroke="#D85A30" stroke-width="6" stroke-dasharray="0 138" transform="rotate(-90 27 27)" stroke-linecap="round"/><text x="27" y="31" font-size="12" text-anchor="middle" fill="#4A1B0C">0%</text></svg>
+      <span class="lvl-body"><span class="lvl-name">6-daraja</span><span class="lvl-meta">Boshlanmagan · 5 ta dars</span></span>
+      <span class="arrow">&#8250;</span>
     </button>
-  </div>
-  <div class="panel" id="panel" hidden>
-    <div class="ptitle" id="ptitle"></div>
-    <div class="prow">
-      <a class="pitem active" id="pDars" href="#"><span class="pico">&#128218;</span><span>Darslik</span></a>
-      <a class="pitem" href="index.html"><span class="pico">&#127911;</span><span>Eshitish</span></a>
-      <a class="pitem" href="index.html"><span class="pico">&#128214;</span><span>O'qish</span></a>
-      <a class="pitem" id="pYoz" href="index.html"><span class="pico">&#9998;</span><span>Yozish</span></a>
-    </div>
   </div>
   </div>
 <script>
