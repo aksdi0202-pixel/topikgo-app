@@ -30,9 +30,24 @@
   .sico { font-size: 22px; line-height: 1; }
   .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); background: #1F1F1F; color: #FAF6F2; font-size: 13px; padding: 10px 16px; border-radius: 10px; opacity: 0; transition: opacity .2s; pointer-events: none; }
   .toast.show { opacity: 1; }
+<style id="waveCss">
+  .wave-view { position: relative; width: 100%; max-width: 380px; height: 420px; margin: 40px auto 0; display: none; }
+  .wave-view svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .wnode { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: #F5EAE1; border: 2px solid #D85A30; color: #4A1B0C; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 500; cursor: pointer; font-family: inherit; }
+  .wnode.done { background: #D85A30; color: #FFF8F5; border: none; box-shadow: 0 4px 0 #993C1D; }
+  .wnav { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom)); width: calc(100% - 32px); max-width: 380px; background: #FFFFFF; border-radius: 999px; padding: 6px; border: 0.5px solid #F2E4D9; display: none; justify-content: space-around; z-index: 20; }
+  .wtab { flex: 1; border: none; background: transparent; color: #5E5A57; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 14px; border-radius: 999px; font-family: inherit; font-size: 12px; cursor: pointer; }
+  .wtab .wi { font-size: 16px; line-height: 1; }
+  .wtab.active { background: #F5EAE1; color: #6E4224; font-weight: 500; }
 </style>
+
 </head>
 <body>
+<div class="wave-view" id="waveView"><svg viewBox="0 0 380 420" aria-hidden="true"><path id="wavePath" fill="none" stroke="#F0D2BC" stroke-width="8" stroke-linecap="round"/></svg></div>
+<nav class="wnav" id="wnav">
+  <button class="wtab" id="wEsh" onclick="setWave('esh')"><span class="wi">&#127911;</span><span>Eshitish</span></button>
+  <button class="wtab" id="wOq" onclick="setWave('oq')"><span class="wi">&#128214;</span><span>O'qish</span></button>
+</nav>
 <div class="wrap">
   <div class="top"><button class="back" aria-label="Orqaga" onclick="history.back()">&#8592;</button><span class="title" id="ttl">Darslik</span></div>
   <div class="path" id="path"></div>
@@ -61,6 +76,32 @@
   var level = params.get('level') || '1';
   document.getElementById('sitemDars').href = 'darslik.html?level=' + level;
   if (level === '1' || level === '2') document.getElementById('sitemYozish').style.display = 'none';
+  var WAVE_ESH = { d: "M190 360 C190 315 80 315 80 270 C80 230 190 230 190 190 C190 150 300 150 300 110 C300 70 190 70 190 30", pts: [[190,360],[80,270],[190,190],[300,110],[190,30]] };
+  var WAVE_OQ = { d: "M190 360 C190 315 300 315 300 270 C300 230 190 230 190 190 C190 150 80 150 80 110 C80 70 190 70 190 30", pts: [[190,360],[300,270],[190,190],[80,110],[190,30]] };
+  function setWave(mode) {
+    var w = mode === 'oq' ? WAVE_OQ : WAVE_ESH;
+    document.getElementById('wavePath').setAttribute('d', w.d);
+    document.getElementById('wEsh').classList.toggle('active', mode === 'esh');
+    document.getElementById('wOq').classList.toggle('active', mode === 'oq');
+    var view = document.getElementById('waveView');
+    view.querySelectorAll('.wnode').forEach(function (n) { n.remove(); });
+    w.pts.forEach(function (p, i) {
+      var b = document.createElement('button');
+      b.className = 'wnode' + (i === 0 ? ' done' : '');
+      b.style.left = (p[0] - 28) + 'px';
+      b.style.top = (p[1] - 28) + 'px';
+      b.textContent = (i + 1);
+      b.onclick = function () { soon(); };
+      view.appendChild(b);
+    });
+  }
+  if (level === '1' || level === '2') {
+    document.getElementById('path').style.display = 'none';
+    document.getElementById('sheetBtn').style.display = 'none';
+    document.getElementById('waveView').style.display = 'block';
+    document.getElementById('wnav').style.display = 'flex';
+    setWave('esh');
+  }
   document.getElementById('ttl').textContent = level + '-daraja';
   var path = document.getElementById('path');
   var W = 340, STEP = 110, H = LESSONS * STEP + 40;
