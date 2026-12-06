@@ -76,6 +76,7 @@
     color:var(--ink); font-size:calc(15px * var(--fs)); line-height:1.7; margin-top:12px; white-space:pre-wrap; }
   .qtext { font-size:calc(17px * var(--fs)); line-height:1.55; margin-top:12px; font-weight:600; white-space:pre-wrap; }
   .qtext u, .qmatn u { font-weight:800; color:var(--brown-d); text-decoration-thickness:2px; text-underline-offset:3px; }
+  .blk { display:inline-block; width:2.4em; }
   .qimg { width:100%; border-radius:12px; margin-top:12px; border:1px solid var(--line); background:#fff; }
 
   .opts { display:flex; flex-direction:column; gap:10px; margin-top:16px; }
@@ -259,6 +260,9 @@
     render();
   }
 
+  // Bo'sh joy "( )" ni kengaytiradi (savol va javoblarda)
+  function widenBlank(s){ return String(s).replace(/\(\s*\)/g, '(<span class="blk"></span>)'); }
+
   // Savol raqamiga mos korescha yo'naltmani topadi
   function getYonaltma(no){
     const arr = test.korsatmalar || test["ko'rsatmalar"] || [];
@@ -280,14 +284,14 @@
     else $('yonaltma').classList.add('hidden');
 
     let h = '<div class="qtop"><span class="qno">' + q.no + '</span><span class="qpts">' + (q.ball||'') + ' ball</span></div>';
-    if (q.matn) h += '<div class="qmatn">' + q.matn + '</div>';
-    if (q.savol) h += '<div class="qtext">' + q.savol + '</div>';
+    if (q.matn) h += '<div class="qmatn">' + widenBlank(q.matn) + '</div>';
+    if (q.savol) h += '<div class="qtext">' + widenBlank(q.savol) + '</div>';
     if (q.savol_rasm) h += '<img class="qimg" src="' + q.savol_rasm + '" alt="savol" loading="lazy">';
     h += '<div class="opts' + (q.variant_turi === 'image' ? ' img-grid' : '') + '">';
     q.variantlar.forEach((opt,k) => {
       const inner = q.variant_turi === 'image'
         ? '<span class="oimg"><img src="'+opt+'" alt="" loading="lazy"></span>'
-        : '<span class="otext">'+opt+'</span>';
+        : '<span class="otext">'+widenBlank(opt)+'</span>';
       h += '<button class="opt" data-k="'+(k+1)+'"><span class="n">'+(k+1)+'</span>'+inner+'</button>';
     });
     h += '</div>';
