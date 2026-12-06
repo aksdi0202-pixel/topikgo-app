@@ -111,6 +111,11 @@
   .script-body { padding:0 14px 14px; font-size:calc(15px * var(--fs)); line-height:1.7; color:var(--ink); white-space:pre-wrap; }
   .script-body.collapsed { display:none; }
 
+  /* Savol turi (korescha yo'naltma) */
+  .yonaltma { background:var(--card); border-left:3px solid var(--brown); border-radius:8px;
+    padding:9px 12px; margin-bottom:10px; font-size:calc(13px * var(--fs)); color:var(--accent);
+    font-weight:600; line-height:1.5; }
+
   /* Question */
   .qwrap { background:var(--card); border-radius:18px; padding:16px; }
   .qtop { display:flex; align-items:center; justify-content:space-between; }
@@ -249,6 +254,9 @@
         </div>
         <div class="script-body collapsed" id="scriptBody"></div>
       </div>
+
+      <!-- Savol turi (korescha yo'naltma) -->
+      <div class="yonaltma hidden" id="yonaltma"></div>
 
       <!-- Question -->
       <div class="qwrap" id="qcard"></div>
@@ -415,10 +423,25 @@
     $('scriptChev').classList.toggle('up');
   });
 
+  // Savol raqamiga mos korescha yo'naltmani topadi
+  function getYonaltma(no){
+    const arr = test.korsatmalar || test["ko'rsatmalar"] || [];
+    for (const s of arr){
+      const m = s.match(/\[\s*(\d+)\s*[~～]\s*(\d+)\s*\]/);
+      if (m && no >= +m[1] && no <= +m[2]) return s;
+    }
+    return '';
+  }
+
   function render() {
     const q = test.savollar[i];
     updStats();
     $('progbar').style.width = (i/test.savollar.length*100) + '%';
+
+    // Savol turi (korescha yo'naltma)
+    const y = getYonaltma(q.no);
+    if (y) { $('yonaltma').textContent = y; $('yonaltma').classList.remove('hidden'); }
+    else $('yonaltma').classList.add('hidden');
 
     // Listen Script: faqat transkript (yoki uzun matn) bo'lsa ko'rsatamiz
     const script = q.transkript || q.script || '';
