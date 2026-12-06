@@ -256,7 +256,12 @@
     $('h1').textContent = test.test + '-test · Tinglash';
     $('ptitle').textContent = '제' + test.test + '회 한국어능력시험';
     aud.src = test.audio;
+    aud.preload = 'auto';
+    $('player') && $('player').classList.add('collapsed'); // yopiq (mini) holatda boshlansin
     render();
+    // mp3 avtomatik yoqilsin (brauzer ruxsat bermasa — strelka tayyor turadi)
+    setStatus('Yuklanmoqda…');
+    setTimeout(function(){ aud.play().catch(function(){ setStatus('Boshlash uchun bosing'); setPlayIcon(); }); }, 0);
   }
 
   // Audio player
