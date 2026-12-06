@@ -145,6 +145,9 @@
   .opt.correct .n { background:var(--ok); border-color:var(--ok); color:#fff; }
   .opt.wrong { background:var(--no-bg); border-color:var(--no-line); }
   .opt.wrong .n { background:var(--no); border-color:var(--no); color:#fff; }
+  .opt.sel { border-color:var(--brown); box-shadow:0 0 0 1.5px var(--brown) inset; }
+  .opt.sel .n { background:var(--brown); border-color:var(--brown); color:#fff; }
+  .opts.img-grid .opt.sel .n { background:var(--brown); border-color:var(--brown); color:#fff; }
   .opt.hinted { border-color:var(--ok); box-shadow:0 0 0 2px var(--ok-line); }
   .opt.lock { pointer-events:none; }
 
@@ -313,6 +316,7 @@
   let test = DATA.find(t => String(t.test) === String(no) && t.daraja === darajaStr);
   let i = 0, correct = 0, wrong = 0;
   const answers = {}; // qIndex -> chosen option (1-4)
+  const graded = {};  // qIndex -> topshirilgan (true)
   const aud = $('aud');
 
   // Ilova ochilgandan beri o'tgan vaqt
@@ -440,41 +444,68 @@
     h += '</div>';
     $('qcard').innerHTML = h;
 
-    // tanlangan javobni tiklash
-    const chosen = answers[i];
+    // holatni tiklash
     const btns = $('qcard').querySelectorAll('.opt');
-    if (chosen) {
+    if (graded[i]) {
       btns.forEach(o => { o.classList.add('lock'); const kk=+o.dataset.k;
-        if (kk===q.javob) o.classList.add('correct'); else if (kk===chosen) o.classList.add('wrong'); });
+        if (kk===q.javob) o.classList.add('correct'); else if (kk===answers[i]) o.classList.add('wrong'); });
     } else {
-      btns.forEach(b => b.addEventListener('click', () => pick(+b.dataset.k)));
+      btns.forEach(b => { if (answers[i]===+b.dataset.k) b.classList.add('sel');
+        b.addEventListener('click', () => pick(+b.dataset.k)); });
     }
 
     // tugmalar holati
     $('prevBtn').disabled = (i === 0);
-    $('nextBtn').textContent = (i === test.savollar.length-1) ? 'Yakunlash' : 'Keyingi';
-    setNextStyle();
+    $('prevBtn').classList.toggle('primary', i > 0);
+    $('prevBtn').classList.toggle('ghost', i === 0);
+    setMainBtn();
   }
 
-  // "Keyingi" tugmasi faqat javob tanlangach jigarrang bo'ladi
-  function setNextStyle(){
-    const answered = !!answers[i];
-    $('nextBtn').classList.toggle('primary', answered);
-    $('nextBtn').classList.toggle('ghost', !answered);
+  // Pastki asosiy tugma: javob tanlanmagan — "Topshirish" (och),
+  // tanlangach jigarrang; topshirilgach "Keyingi"/"Yakunlash" (jigarrang)
+  function setMainBtn(){
+    const last = (i === test.savollar.length-1);
+    const b = $('nextBtn');
+    if (graded[i]) {
+      b.textContent = last ? 'Yakunlash' : 'Keyingi';
+      b.classList.add('primary'); b.classList.remove('ghost');
+    } else {
+      b.textContent = 'Topshirish';
+      const has = !!answers[i];
+      b.classList.toggle('primary', has);
+      b.classList.toggle('ghost', !has);
+    }
   }
 
+  // Variant tanlash (hali tekshirilmaydi — faqat belgilanadi)
   function pick(k){
-    if (answers[i]) return;
+    if (graded[i]) return;
     answers[i] = k;
-    const q = test.savollar[i];
-    $('qcard').querySelectorAll('.opt').forEach(o => { o.classList.add('lock'); const kk=+o.dataset.k;
+    $('qcard').querySelectorAll('.opt').forEach(o => o.classList.toggle('sel', +o.dataset.k===k));
+    setMainBtn();
+  }
+
+  // Topshirish — to'g'ri/noto'g'ri javob ko'rsatiladi
+  function submit(){
+    if (graded[i] || !answers[i]) return;
+    graded[i] = true;
+    const q = test.savollar[i], k = answers[i];
+    $('qcard').querySelectorAll('.opt').forEach(o => { o.classList.remove('sel'); o.classList.add('lock'); const kk=+o.dataset.k;
       if (kk===q.javob) o.classList.add('correct'); else if (kk===k) o.classList.add('wrong'); });
     if (k === q.javob) correct++; else wrong++;
     updStats();
-    setNextStyle();
+    setMainBtn();
   }
 
-  function next(){ if (i === test.savollar.length-1) return finish(); i++; render(); }
+  // Pastki asosiy tugma bosilganda
+  function mainBtn(){
+    if (!graded[i]) {
+      if (!answers[i]) { toast('Avval javobni tanlang'); return; }
+      submit(); return;
+    }
+    if (i === test.savollar.length-1) return finish();
+    i++; render();
+  }
   function prev(){ if (i > 0) { i--; render(); } }
   function finish(){
     try{aud.pause();}catch(e){}
@@ -494,13 +525,13 @@
     setTimeout(()=>right.classList.remove('hinted'), 2500);
   }
 
-  $('nextBtn') && $('nextBtn').addEventListener('click', next);
+  $('nextBtn') && $('nextBtn').addEventListener('click', mainBtn);
   $('prevBtn') && $('prevBtn').addEventListener('click', prev);
   $('hintBtn') && $('hintBtn').addEventListener('click', hint);
   $('menuBtn') && $('menuBtn').addEventListener('click', () => go(HOME));
   $('back').addEventListener('click', () => go(HOME));
   $('again') && $('again').addEventListener('click', () => {
-    i=0; correct=0; wrong=0; for(const k in answers) delete answers[k];
+    i=0; correct=0; wrong=0; for(const k in answers) delete answers[k]; for(const k in graded) delete graded[k];
     $('result').classList.add('hidden'); $('quiz').classList.remove('hidden'); $('bottomBar').classList.remove('hidden');
     try{aud.currentTime=0;}catch(e){} render();
   });
