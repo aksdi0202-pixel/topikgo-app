@@ -188,7 +188,7 @@
     <div class="set-lbl">Matn o'lchami</div>
     <div class="fs-row">
       <span class="fs-a">A</span>
-      <input type="range" class="fs-range" id="fsRange" min="0" max="4" step="1" value="1">
+      <input type="range" class="fs-range" id="fsRange" min="0" max="5" step="1" value="2">
       <span class="fs-m">M</span>
     </div>
     <div class="fs-preview" id="fsPreview">Namuna: harflar shu o'lchamda ko'rinadi.</div>
@@ -226,14 +226,14 @@
   }
 
   // Matn o'lchami (A..M) — saqlanadi
-  const FS = [0.85, 1, 1.15, 1.3, 1.5];
+  const FS = [0.7, 0.85, 1, 1.2, 1.35, 1.5];
   function applyFS(idx){
     idx = Math.max(0, Math.min(FS.length-1, idx|0));
     document.documentElement.style.setProperty('--fs', FS[idx]);
     try { localStorage.setItem('topikFS', idx); } catch(e){}
   }
   (function initFS(){
-    let idx = 1;
+    let idx = 2;
     try { const v = localStorage.getItem('topikFS'); if (v !== null) idx = +v; } catch(e){}
     applyFS(idx);
     const r = $('fsRange'); if (r) r.value = idx;
