@@ -116,6 +116,15 @@
     padding:9px 12px; margin-bottom:10px; font-size:calc(13px * var(--fs)); color:var(--accent);
     font-weight:600; line-height:1.5; }
 
+  /* Namuna (보기) */
+  .namuna { background:#FBF3EC; border:1px dashed var(--brown); border-radius:12px; padding:10px 12px; margin-bottom:10px; }
+  .namuna-lbl { display:inline-block; background:var(--brown); color:#fff; font-size:11px; font-weight:700;
+    padding:2px 10px; border-radius:999px; margin-bottom:8px; }
+  .namuna-q { font-size:calc(14px * var(--fs)); line-height:1.55; white-space:pre-wrap; color:var(--ink); font-weight:600; margin-bottom:8px; }
+  .namuna-opts { display:flex; flex-direction:column; gap:3px; }
+  .namuna-opt { font-size:calc(13px * var(--fs)); color:var(--muted); line-height:1.5; }
+  .namuna-opt.ok { color:var(--ok); font-weight:700; }
+
   /* Question */
   .qwrap { background:var(--card); border-radius:18px; padding:16px; }
   .qtop { display:flex; align-items:center; justify-content:space-between; }
@@ -259,6 +268,9 @@
       <!-- Savol turi (korescha yo'naltma) -->
       <div class="yonaltma hidden" id="yonaltma"></div>
 
+      <!-- Namuna (보기) -->
+      <div class="namuna hidden" id="namuna"></div>
+
       <!-- Question -->
       <div class="qwrap" id="qcard"></div>
 
@@ -313,7 +325,7 @@
   <div class="toast" id="toast"></div>
   <audio id="aud" preload="none"></audio>
 
-<script src="topik-listening.js?v=9"></script>
+<script src="topik-listening.js?v=10"></script>
 <script>
   const $ = id => document.getElementById(id);
   const DATA = window.TOPIK_LISTENING || [];
@@ -427,6 +439,28 @@
   // Bo'sh joy "( )" ni kengaytiradi (savol va javoblarda)
   function widenBlank(s){ return String(s).replace(/\(\s*\)/g, '(<span class="blk"></span>)'); }
 
+  // Savol raqamiga mos namunani (보기) topadi
+  function getNamuna(no){
+    const arr = test.namunalar || [];
+    for (const n of arr){ if (n.range && no >= n.range[0] && no <= n.range[1]) return n; }
+    return null;
+  }
+  function renderNamuna(no){
+    const CIRC = ['①','②','③','④'];
+    const nm = getNamuna(no);
+    if (!nm){ $('namuna').classList.add('hidden'); return; }
+    let h = '<span class="namuna-lbl">보기 · Namuna</span>';
+    if (nm.savol) h += '<div class="namuna-q">' + widenBlank(nm.savol) + '</div>';
+    h += '<div class="namuna-opts">';
+    (nm.variantlar || []).forEach((o,k) => {
+      const ok = (k+1) === nm.javob;
+      h += '<div class="namuna-opt' + (ok ? ' ok' : '') + '">' + CIRC[k] + ' ' + widenBlank(o) + (ok ? '  ✓' : '') + '</div>';
+    });
+    h += '</div>';
+    $('namuna').innerHTML = h;
+    $('namuna').classList.remove('hidden');
+  }
+
   // Savol raqamiga mos korescha yo'naltmani topadi
   function getYonaltma(no){
     const arr = test.korsatmalar || test["ko'rsatmalar"] || [];
@@ -446,6 +480,9 @@
     const y = getYonaltma(q.no);
     if (y) { $('yonaltma').textContent = y; $('yonaltma').classList.remove('hidden'); }
     else $('yonaltma').classList.add('hidden');
+
+    // Namuna (보기)
+    renderNamuna(q.no);
 
     // Listen Script: faqat transkript (yoki uzun matn) bo'lsa ko'rsatamiz
     const script = q.transkript || q.script || '';
