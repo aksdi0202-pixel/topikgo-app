@@ -282,7 +282,8 @@
   function renderNamuna(no){
     const CIRC = ['①','②','③','④'];
     const nm = getNamuna(no);
-    if (!nm){ $('namuna').classList.add('hidden'); return; }
+    // Namuna faqat guruhning birinchi savolida bir marta ko'rsatiladi
+    if (!nm || no !== nm.range[0]){ $('namuna').classList.add('hidden'); return; }
     let h = '<span class="namuna-lbl">보기 · Namuna</span>';
     if (nm.savol) h += '<div class="namuna-q">' + widenBlank(nm.savol) + '</div>';
     h += '<div class="namuna-opts">';
