@@ -89,6 +89,12 @@
 
   /* Options */
   .opts { display:flex; flex-direction:column; gap:10px; margin-top:16px; }
+  .opts.img-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .opts.img-grid .opt { position:relative; flex-direction:column; align-items:stretch; gap:0; padding:5px; }
+  .opts.img-grid .opt .n { position:absolute; top:8px; left:8px; z-index:1;
+    background:var(--white); box-shadow:0 1px 3px rgba(0,0,0,.2); }
+  .opts.img-grid .opt .oimg { width:100%; }
+  .opts.img-grid .opt .oimg img { width:100%; border-radius:9px; }
   .opt { display:flex; align-items:center; gap:12px; text-align:left; width:100%; cursor:pointer; font-family:inherit;
     background:var(--white); color:var(--ink); border:1.5px solid var(--line); border-radius:14px; padding:13px;
     font-size:16px; font-weight:600; transition:transform .1s, border-color .15s, background .15s; }
@@ -336,7 +342,7 @@
     if (q.matn) h += '<div class="qmatn">' + q.matn + '</div>';
     if (q.savol) h += '<div class="qtext">' + q.savol + '</div>';
     if (q.savol_rasm) h += '<img class="qimg" src="' + q.savol_rasm + '" alt="savol" loading="lazy">';
-    h += '<div class="opts">';
+    h += '<div class="opts' + (q.variant_turi === 'image' ? ' img-grid' : '') + '">';
     q.variantlar.forEach((opt,k) => {
       const inner = q.variant_turi === 'image'
         ? '<span class="oimg"><img src="'+opt+'" alt="" loading="lazy"></span>'
