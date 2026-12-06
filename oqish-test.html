@@ -85,7 +85,14 @@
   .qtext { font-size:calc(17px * var(--fs)); line-height:1.55; margin-top:12px; font-weight:600; white-space:pre-wrap; }
   .qtext u, .qmatn u { font-weight:800; color:var(--brown-d); text-decoration-thickness:2px; text-underline-offset:3px; }
   .blk { display:inline-block; width:2.4em; }
-  .qimg { width:100%; border-radius:12px; margin-top:12px; border:1px solid var(--line); background:#fff; }
+  .qimg { width:100%; border-radius:12px; margin-top:12px; border:1px solid var(--line); background:#fff; cursor:zoom-in; }
+  /* Rasmni bosganda kattalashtirib ko'rsatish (shakli o'zgarmaydi) */
+  .imgzoom { position:fixed; inset:0; background:rgba(0,0,0,.92); z-index:50; overflow:auto; -webkit-overflow-scrolling:touch; }
+  .imgzoom img { display:block; max-width:none; width:auto; min-width:100%; height:auto; margin:auto; }
+  .imgzoom .zclose { position:fixed; top:12px; right:14px; z-index:51; width:40px; height:40px; border-radius:50%;
+    border:none; background:rgba(255,255,255,.95); color:#2C2C2C; font-size:22px; cursor:pointer; display:grid; place-items:center; }
+  .imgzoom .zhint { position:fixed; top:16px; left:50%; transform:translateX(-50%); z-index:51; color:#fff;
+    font-size:12px; background:rgba(0,0,0,.5); padding:4px 12px; border-radius:999px; }
 
   .opts { display:flex; flex-direction:column; gap:10px; margin-top:16px; }
   .opts.img-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
@@ -445,6 +452,17 @@
     toast('Maslahat: to‘g‘ri javob — ' + q.javob + '-variant');
     setTimeout(()=>right.classList.remove('hinted'), 2500);
   }
+
+  // Savol rasmini bosganda kattalashtirib ko'rsatish
+  $('qcard') && $('qcard').addEventListener('click', e => {
+    const img = e.target.closest('img.qimg');
+    if (!img) return;
+    const ov = document.createElement('div');
+    ov.className = 'imgzoom';
+    ov.innerHTML = '<div class="zhint">Yopish uchun bosing</div><button class="zclose" aria-label="Yopish">×</button><img src="' + img.src + '">';
+    ov.addEventListener('click', () => ov.remove());
+    document.body.appendChild(ov);
+  });
 
   $('nextBtn') && $('nextBtn').addEventListener('click', mainBtn);
   $('prevBtn') && $('prevBtn').addEventListener('click', prev);
