@@ -465,9 +465,11 @@
     var W1 = W;
     // Hanja: 2-5 darslar ma'lumoti hanja-data.js dan olinadi (1-dars yuqoridagi massiv)
     var CH = '인';
+    var CHP = CH;
     if (LEVEL === 'h' && DARS > 1 && window.HANJA && window.HANJA[DARS]) {
       W = window.HANJA[DARS].items;
       CH = window.HANJA[DARS].ch;
+      CHP = window.HANJA[DARS].chPost || CH;
       document.querySelector('#anchor .ch').textContent = CH;
       document.querySelector('#anchor .meta').innerHTML = window.HANJA[DARS].meta;
     }
@@ -594,7 +596,7 @@
     // Ro'yxat: oldiga va orqaga qo'shiluvchilar
     var WL = {
       pre: W.filter(function (x) { return x[2][0] === CH; }).map(function (x) { return [x[0], x[1]]; }),
-      post: W.filter(function (x) { return x[2][0] !== CH && x[2][x[2].length - 1] === CH; }).map(function (x) { return [x[0], x[1]]; })
+      post: W.filter(function (x) { return x[2][0] !== CHP && x[2][x[2].length - 1] === CHP; }).map(function (x) { return [x[0], x[1]]; })
     };
     var LEARNED = {};
     try { LEARNED = JSON.parse(localStorage.getItem('hancha1_learned') || '{}'); } catch (e) { LEARNED = {}; }
